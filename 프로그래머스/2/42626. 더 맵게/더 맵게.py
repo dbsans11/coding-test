@@ -5,13 +5,9 @@ def solution(scoville, K):
     
     cnt = 0
     
-    while scoville[0] < K:        
-        if len(scoville) <= 1:
-            return -1
-        
+    while len(scoville) > 1 and scoville[0] < K:        
         fst, snd = heapq.heappop(scoville), heapq.heappop(scoville)
         heapq.heappush(scoville, fst + snd * 2)
-    
         cnt+=1
 
-    return cnt
+    return cnt if scoville[0] >= K else -1
