@@ -1,16 +1,14 @@
-from collections import deque
-
 def solution(order):
-    mainCon, subCon = deque([i for i in range(1, len(order) + 1)]), []
-    cnt = 0
+    mainCon, subCon, cnt = 1, [], 0
     
     for o in order:
-        while mainCon and mainCon[0] < o:
-            subCon.append(mainCon.popleft())
+        while mainCon < o:
+            subCon.append(mainCon)
+            mainCon += 1
         
-        if mainCon and mainCon[0] == o:
+        if mainCon == o:
             cnt += 1
-            mainCon.popleft()
+            mainCon += 1
         elif subCon and subCon[-1] == o:
             cnt += 1
             subCon.pop()
