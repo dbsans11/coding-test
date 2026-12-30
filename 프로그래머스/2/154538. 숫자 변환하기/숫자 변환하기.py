@@ -10,13 +10,8 @@ def solution(x, y, n):
         if node == y:
             return dist
         
-        for op in [n, node, node * 2]:
-            new_node = node + op
-            
-            if new_node > y:
-                continue
-            
-            if new_node not in visited:
+        for new_node in [node + n, node * 2, node * 3]:
+            if new_node <= y and new_node not in visited:
                 visited.add(new_node)
                 bfs.append((new_node, dist + 1))
     
